@@ -16,6 +16,8 @@ import { resolveEdgeVoice } from '../shared/edgeTts';
 import { INITIAL_MESSAGES } from './defaults';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { ChatPanel } from './components/ChatPanel';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import {
   DEFAULT_FONT_SIZE_PX,
   DEFAULT_VOICE_SILENCE_SEC,
@@ -1672,6 +1674,8 @@ export default function App() {
             </div>
 
             <div className="flex items-center gap-1 shrink-0">
+              <PWAInstallButton />
+
               <button
                 type="button"
                 onClick={() => setShowSavedLessons(true)}
@@ -1797,6 +1801,8 @@ export default function App() {
           />
         </Suspense>
       )}
+
+      <OfflineIndicator />
     </div>
   );
 }
